@@ -1,0 +1,102 @@
+policy_name: code-review-gate
+version: 0.1
+
+output:
+  root_dir: "./CODE_REVIEW"
+  round_dir_pattern: "{YYYYMMDD}_ROUND_{seq:02d}"
+  required_files:
+    - review-report.html
+    - review-report.docx
+    - code-compare.html
+    - code-compare.docx
+    - review-result.json
+    - review-context.json
+
+inputs:
+  required:
+    - author_name
+    - review_date
+    - story_id
+    - requirement_source
+    - base_ref
+
+enforcement:
+  mode: skill_only
+  require_impact_audit_when_available: true
+  require_change_comments: true
+  require_requirement_mapping: true
+  require_compare_report: true
+  require_review_report: true
+  allow_mark_done_only_when_all_gates_pass: true
+
+review_effort:
+  E1_quick:
+    conditions:
+      - small local change
+      - no shared boundary
+      - no security-sensitive logic
+  E2_standard:
+    conditions:
+      - normal module behavior change
+      - limited file spread
+      - no shared API contract change
+  E3_deep:
+    conditions:
+      - shared service or utility change
+      - public API or DTO impact
+      - persistence/query/workflow/cache impact
+      - medium blast radius from impact audit
+  E4_critical:
+    conditions:
+      - finance or approval logic
+      - security boundary impact
+      - reconciliation or core business rule change
+      - high blast radius from impact audit
+
+gates:
+  - id: functionality
+    label: Functionality
+    status_values: [PASS, BLOCK]
+  - id: security_design
+    label: Security design issue
+    status_values: [PASS, BLOCK]
+  - id: side_check
+    label: Side-check
+    status_values: [PASS, BLOCK]
+  - id: regression_impact
+    label: Regression impact
+    status_values: [PASS, BLOCK]
+  - id: fallback_quality
+    label: Fallback
+    status_values: [PASS, BLOCK]
+  - id: hardcode_config
+    label: Hardcode
+    status_values: [PASS, BLOCK]
+  - id: reuse_redundancy
+    label: Redundant code
+    status_values: [PASS, BLOCK]
+  - id: traceability_mapping
+    label: Traceability requirement mapping
+    status_values: [PASS, BLOCK]
+
+traceability:
+  required_change_comment_format:
+    - "Author: {name}"
+    - "On: {date}"
+    - "UserStory or Case Reference: {Story Id}"
+    - "Purpose: {purpose of the change and mapped requirement}"
+  require_mapping_levels:
+    - requirement_to_file
+    - requirement_to_logical_block
+    - change_to_story
+
+legacy_rules:
+  prefer_existing_structure: true
+  prefer_shared_utilities: true
+  flag_parallel_helpers: true
+  flag_duplicate_logic: true
+  flag_over_fallbacks: true
+  blast_radius_inputs:
+    - legacy-impact-audit
+    - changed_files
+    - shared_boundary_type

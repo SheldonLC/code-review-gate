@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+CODE_REVIEW/
+LEGACY_IMPACT_RESULTS/
