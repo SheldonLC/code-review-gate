@@ -34,7 +34,8 @@ At review time, artifacts are generated under the current workspace:
 User-level install example:
 
 ```powershell
-python portable/install-kit.py --agent codex,claude,opencode,copilot,gemini --scope user --force
+npm install -g code-review-gate
+code-review-gate install --agent all --force
 ```
 
 Project-level install example:
@@ -57,4 +58,11 @@ python scripts/collect_review_context.py --workspace . --author-name "Reviewer" 
 python scripts/build_compare_report.py --workspace . --review-dir .\CODE_REVIEW\20260512_ROUND_01
 python scripts/build_review_report.py --workspace . --review-dir .\CODE_REVIEW\20260512_ROUND_01
 python scripts/validate_review_gates.py --workspace . --review-dir .\CODE_REVIEW\20260512_ROUND_01
+```
+
+## npm Publish
+
+```powershell
+npm login
+npm publish --access public
 ```

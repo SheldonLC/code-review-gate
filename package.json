@@ -1,0 +1,59 @@
+{
+  "name": "code-review-gate",
+  "version": "0.1.0",
+  "description": "Impact-aware code review skill kit with hard-gate enforcement, compare reporting, and multi-agent installer support.",
+  "keywords": [
+    "code-review",
+    "review-gate",
+    "agent-skill",
+    "coding-agent",
+    "ai-agent",
+    "codex",
+    "claude",
+    "opencode",
+    "copilot",
+    "gemini",
+    "review-automation",
+    "quality-gate",
+    "traceability",
+    "legacy-code"
+  ],
+  "homepage": "https://github.com/SheldonLC/code-review-gate",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SheldonLC/code-review-gate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SheldonLC/code-review-gate/issues"
+  },
+  "bin": {
+    "code-review-gate": "./bin/code-review-gate.js"
+  },
+  "scripts": {
+    "postinstall": "node install.js"
+  },
+  "files": [
+    "bin/",
+    "install.js",
+    "portable/",
+    "adapters/",
+    "references/",
+    "scripts/",
+    "SKILL.md",
+    "review-policy.yaml",
+    "README.md",
+    ".gitignore"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
